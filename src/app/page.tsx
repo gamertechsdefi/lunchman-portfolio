@@ -11,23 +11,12 @@ export default function Home() {
     <div>
       <Header />
       <main>
-        <section className="min-h-screen w-full flex flex-col lg:flex-row bg-[#F9F9F9] overflow-hidden font-geist-sans text-[#1A1A1A]">
+        <section className="min-h-screen bg-[#F9F9F9] flex flex-col md:flex-row justify-center items-center overflow-hidden text-[#1A1A1A]">
           {/* Left Section */}
-          <div className="w-full lg:w-1/2 h-full min-h-[50vh] flex flex-col justify-center px-6 lg:px-24 relative z-10 py-12 lg:py-0">
-            {/* Stats */}
-            {/* <div className="flex gap-12 mb-12 lg:mb-32 -ml-2">
-            <div>
-              <div className="text-xl lg:text-2xl font-light text-[#1A1A1A]">+200</div>
-              <div className="text-xs text-gray-500 mt-1">Project completed</div>
-            </div>
-            <div>
-              <div className="text-xl lg:text-2xl font-light text-[#1A1A1A]">+50</div>
-              <div className="text-xs text-gray-500 mt-1">Startup raised</div>
-            </div>
-          </div> */}
-
+          <div className="w-full flex flex-col md:flex-row">
+  
             {/* Main Title */}
-            <div className="relative">
+            <div className="relative px-8 md:px-16">
               <h1 className="text-[6rem] text-green-600 lg:text-[12rem] leading-none font-normal tracking-tighter -ml-2">
                 Hello
               </h1>
@@ -43,10 +32,10 @@ export default function Home() {
           </div>
 
           {/* Right Section - Image */}
-          <div className="w-full lg:w-1/2 h-[50vh] lg:h-full relative">
+          <div className="w-full  h-[50vh] md:h-screen relative">
             <Image
-              src="/images/pfp.jpg"
-              alt="Portrait of D.Nova"
+              src="/images/lunch-pfop.png"
+              alt="Portrait of LunchmanCreates"
               fill
               className="object-cover object-center grayscale hover:grayscale-0 "
               priority
@@ -61,10 +50,12 @@ export default function Home() {
               <div>
                 <h2 className="text-4xl lg:text-6xl font-medium tracking-tight text-[#1A1A1A] mb-8">About Me</h2>
                 <p className="text-gray-500 leading-relaxed text-base lg:text-lg max-w-md">
-                  I'm Esiobu David (Lunchman), avideo creator who evolved frommaking skits on Instagram (2018) to
-                  exploring web3 and tech (2020). Now, with over 5.7korganic followers on X I craftengaging web3
-                  video content,merging creativity andinnovation. Let's explore theintersection of tech, art,
-                  andimagination together!
+                  I'm Esiobu David (Lunchman), Web3 video creator and community 
+                  lead with 3+ years in Web3 and 5+ years in video creation. 
+                  Experience spans DeFi education, user onboarding, community growth, 
+                  and ecosystem representation. OG contributor at SMC DAO, former Creator 
+                  Lead at MorphNetwork, and ex-KOL for Mint Blockchain.
+
                 </p>
               </div>
 
@@ -113,10 +104,8 @@ export default function Home() {
                 </div>
 
                 {/* Placeholder Image in Card */}
-                <div className="mt-auto h-64 w-full bg-gray-200 rounded-t-2xl relative overflow-hidden group">
-                  <div className="absolute inset-0 flex items-center justify-center text-gray-400 font-medium">
-                    Image Holder
-                  </div>
+                <div className="mt-auto h-86 w-full bg-gray-200 rounded-t-2xl relative overflow-hidden group">
+                  <Image src="/images/memefi-cover.jpeg" alt="Portrait of LunchmanCreates" fill className="object-cover object-center grayscale hover:grayscale-0 " />
                 </div>
               </div>
             </div>

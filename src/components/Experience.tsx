@@ -2,19 +2,29 @@ import Image from "next/image";
 
 const experiences = [
     {
-        role: "FREELANCE VIDEO CREATOR",
-        period: "2018-present",
-        company: ""
+        role: "Video Creator / Space Host / Content Creator",
+        period: "2022 - Present",
+        company: "SMCDAO"
     },
     {
-        role: "VIDEO CREATOR/MARKETING SPACE HOST",
-        period: "2022-present || smcdao",
-        company: ""
+        role: "Ambassador & Commubity Lead",
+        period: "Q3 2024 - Dec. 9, 2025",
+        company: "Morph Network"
     },
     {
-        role: "VIDEO CREATOR/MARKETER",
-        period: "2024",
-        company: "wolfswap, Soccersm, iexchange, morphl2, mint blockchain"
+        role: "Video Creator & KOL",
+        period: "Q4 2024 - March 2025",
+        company: "Mint Blockchain"
+    },
+    {
+        role: "Content Creator & KOL",
+        period: "August 2024 - August 2025",
+        company: "PuffVerse"
+    },
+    {
+        role: "Space Host & Video Content Creator",
+        period: "August 2024 - January 2025",
+        company: "WolfSwap"
     }
 ];
 
@@ -25,7 +35,7 @@ export default function Experience() {
                 {/* Left Side - Image Placeholder */}
                 <div className="w-full lg:w-1/2 min-h-[400px] lg:min-h-auto bg-gray-200 relative overflow-hidden group">
                     <div className="absolute inset-0 flex items-center justify-center text-gray-400 font-medium z-10">
-                        Image Holder
+                       <Image src="/images/lunchy-image.jpg" alt="luncy image" width={50} height={50} className="w-full h-auto object-contain"/>
                     </div>
                     {/* Decorative pattern or overlay to match the "raw" feel if needed, but keeping it simple as requested */}
                     <div className="absolute inset-0 bg-black/5 group-hover:bg-transparent transition-colors duration-500"></div>

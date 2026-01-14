@@ -3,22 +3,28 @@ import Image from "next/image";
 const testimonials = [
     {
         id: 1,
-        quote: "Working with this team was an absolute game-changer for our brand. The attention to detail and creative direction exceeded our expectations.",
-        author: "Sarah Jenkins",
-        role: "Marketing Director, TechFlow"
+        quote: "@lunchman pulls up to The Deep Dive to talk storytelling, creativity, and how he's made a name for himself as one of the Morph's standout Creators.",
+        author: "Kyle",
+        role: "Marketing Director, Morph Network"
     },
     {
         id: 2,
-        quote: "The visual language they developed for us perfectly captured our essence. It's rare to find such a perfect balance of aesthetics and functionality.",
-        author: "David Chen",
-        role: "Founder, Zenith"
+        quote: "Hey Lunchman, sorry to see you go, seriously. I really appreciate everything you did for the community and really felt you were a core contributor during our community marketing era. While we have tried to really focus on the positives of the deal with the BGB ecosystem, it has certainly been a challenge in many ways for our team and has led to a lot of change in terms of what we're focused on, how we work, who our audience is, etc.  I know that the creator program was affected by this in a big way and I'm sorry you and some of the other members of your squad were downstream of that, please don't consider it a reflection on your work or our level of appreciation of it, it's just the way things fall sometimes. Best of luck out there in the crypto-verse and I'm sure we'll cross paths and collaborate again soon, take it easy man",
+        author: "Goltra",
+        role: "CEO, Morph Network"
     },
     {
         id: 3,
-        quote: "Incredible workflow and communication. They transformed our vague ideas into a cohesive, stunning digital presence.",
-        author: "Elena Rodriguez",
-        role: "Product Lead, Aether"
-    }
+        quote: "Lunchman is one of the best Creators the web3 space have seen. He supports, pushed and built with us from the beginning till where we are, and he's still supporting. Big ups to him",
+        author: "Dpatient Bull",
+        role: "Founder, Phoenix Token"
+    },
+    {
+        id: 3,
+        quote: "He's a very great, smart and hard working man. He's been a constant support to me and the team. He's been a constant support to me and the team. He's been a constant support to me and the team. He has always under promised and over mightly delivered",
+        author: "Gamer",
+        role: "Co Founder, Phoenix Token & Founder of GenioBud"
+    },
 ];
 
 export default function Testimonials() {

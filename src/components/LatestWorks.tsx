@@ -1,32 +1,103 @@
-import Image from "next/image";
+"use client";
+
 import Link from "next/link";
+import { useRef } from "react";
 
 const works = [
     {
         id: 1,
-        title: "Halo Digital Agency website",
-        client: "Squeeze",
-        image: "/images/work1.jpg",
-        tags: ["Website"],
+        title: "Highway Run ",
+        client: "Morph L2",
+        image: "/videos/work1.MOV",
+        tags: ["videos", "contents"],
         link: "#"
     },
     {
         id: 2,
-        title: "Halo Digital Agency website",
-        client: "Squeeze",
-        image: "/images/work2.jpg",
-        tags: ["Website", "halodigital.xyz"],
+        title: "PeniWallet Review",
+        client: "SMCDAO",
+        image: "/videos/work2.MP4",
+        tags: ["peniwallet", "smcdao", "wikicat"],
         link: "#"
     },
     {
         id: 3,
-        title: "Halo Digital Agency website",
-        client: "Squeeze",
-        image: "/images/work3.jpg",
-        tags: ["Website"],
+        title: "SONIC Blockchain Review",
+        client: "Sonic",
+        image: "/videos/work3.MP4",
+        tags: ["sonic", "blockchain"],
         link: "#"
-    }
+    },
+    {
+        id: 4,
+        title: "How to donate on SMCDAO",
+        client: "SMCDAO",
+        image: "/videos/work4.MOV",
+        tags: ["review", "smcdao", "wikicat"],
+        link: "#"
+    },
+
 ];
+
+const WorkCard = ({ work }: { work: typeof works[0] }) => {
+    const videoRef = useRef<HTMLVideoElement>(null);
+
+    const handleMouseEnter = () => {
+        if (videoRef.current) {
+            videoRef.current.play().catch(e => console.log('Video play failed:', e));
+        }
+    };
+
+    const handleMouseLeave = () => {
+        if (videoRef.current) {
+            videoRef.current.pause();
+            videoRef.current.currentTime = 0;
+        }
+    };
+
+    return (
+        <div
+            className="group cursor-pointer min-w-[85vw] md:min-w-[400px] snap-center"
+            onMouseEnter={handleMouseEnter}
+            onMouseLeave={handleMouseLeave}
+        >
+            {/* Image Container */}
+            <div className="relative aspect-[9/16] w-full overflow-hidden rounded-2xl mb-6 bg-gray-200">
+                {/* Video Element */}
+                <video
+                    ref={videoRef}
+                    src={work.image}
+                    className="absolute inset-0 w-full h-full object-cover"
+                    loop
+                    playsInline
+                />
+
+                {/* Overlay with Arrow (Hidden by default, shown on hover/group-hover) */}
+                <div className="absolute inset-0 bg-black/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center z-20 pointer-events-none">
+                    <div className="w-16 h-16 bg-[#1A1A1A] rounded-full flex items-center justify-center text-white transform scale-75 group-hover:scale-100 transition-transform duration-300">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                            <line x1="7" y1="17" x2="17" y2="7"></line>
+                            <polyline points="7 7 17 7 17 17"></polyline>
+                        </svg>
+                    </div>
+                </div>
+
+                {/* Tags inside image - Bottom Left/Right */}
+                <div className="absolute bottom-6 left-6 z-10 flex gap-2 pointer-events-none">
+                    {work.tags.map(tag => (
+                        <span key={tag} className="text-white/90 text-sm font-medium">{tag}</span>
+                    ))}
+                </div>
+            </div>
+
+            {/* Content */}
+            <div className="flex items-center gap-3">
+                <h3 className="text-xl text-[#1A1A1A]">{work.title}</h3>
+                <span className="text-xs font-medium text-gray-400 uppercase tracking-wider mt-1">For <span className="text-black font-bold text-sm tracking-tight">■ {work.client}</span></span>
+            </div>
+        </div>
+    );
+};
 
 export default function LatestWorks() {
     return (
@@ -42,41 +113,10 @@ export default function LatestWorks() {
                 </h2>
             </div>
 
-            {/* Grid */}
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 lg:gap-12">
+            {/* Horizontal Scroll Container */}
+            <div className="flex overflow-x-auto gap-6 pb-8 snap-x snap-mandatory px-6 lg:px-24 -mx-6 lg:-mx-24 scrollbar-hide">
                 {works.map((work) => (
-                    <div key={work.id} className="group cursor-pointer">
-                        {/* Image Container */}
-                        <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl mb-6 bg-gray-200">
-                            {/* Placeholder for images if they don't exist yet */}
-                            <div className="absolute inset-0 bg-gray-300 flex items-center justify-center text-gray-500">
-                                Placeholder Image {work.id}
-                            </div>
-
-                            {/* Overlay with Arrow (Hidden by default, shown on hover/group-hover) */}
-                            <div className="absolute inset-0 bg-black/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center z-20">
-                                <div className="w-16 h-16 bg-[#1A1A1A] rounded-full flex items-center justify-center text-white transform scale-75 group-hover:scale-100 transition-transform duration-300">
-                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                                        <line x1="7" y1="17" x2="17" y2="7"></line>
-                                        <polyline points="7 7 17 7 17 17"></polyline>
-                                    </svg>
-                                </div>
-                            </div>
-
-                            {/* Tags inside image - Bottom Left/Right */}
-                            <div className="absolute bottom-6 left-6 z-10 flex gap-2">
-                                {work.tags.map(tag => (
-                                    <span key={tag} className="text-white/90 text-sm font-medium">{tag}</span>
-                                ))}
-                            </div>
-                        </div>
-
-                        {/* Content */}
-                        <div className="flex items-center gap-3">
-                            <h3 className="text-xl text-[#1A1A1A]">{work.title}</h3>
-                            <span className="text-xs font-medium text-gray-400 uppercase tracking-wider mt-1">For <span className="text-black font-bold text-sm tracking-tight lowercase">■ Squeeze</span></span>
-                        </div>
-                    </div>
+                    <WorkCard key={work.id} work={work} />
                 ))}
             </div>
 

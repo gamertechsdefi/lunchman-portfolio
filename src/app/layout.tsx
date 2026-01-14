@@ -11,8 +11,8 @@ const instrumentSans = Instrument_Sans({
 })
 
 export const metadata: Metadata = {
-  title: "LUNCHMANCREATES",
-  description: "Video Editor | Founder | Community Builder",
+  title: "Esiobu David (Lunchmancreates)",
+  description: "Web3 Video Creator | DeFi Educator | Community Builder | Space Host",
 };
 
 export default function RootLayout({

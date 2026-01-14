@@ -30,7 +30,7 @@ export default function Footer() {
 
                 {/* Email */}
                 <a href="mailto:hello@lunchman.com" className="text-3xl lg:text-5xl tracking-tight text-white hover:text-gray-300 transition-colors font-light">
-                    hello@lunchman.com
+                    lunchmancreates@gmail.com
                 </a>
 
             </div>
